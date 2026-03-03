@@ -124,8 +124,8 @@
 
 
 // ─── Import dari crootjs ─────────────────────────────────────────────────────
-import { getJSON, postJSON, deleteJSON } from '../lib/api.js';
-import { getValue } from '../lib/element.js';
+import { getJSON, postJSON, deleteJSON } from 'https://cdn.jsdelivr.net/gh/jscroot/lib@0.2.8/api.js';
+import { getValue } from 'https://cdn.jsdelivr.net/gh/jscroot/lib@0.2.8/element.js';
 
 // ─── Konfigurasi API ─────────────────────────────────────────────────────────
 // Ganti dengan URL API nyata Anda di production, misal:

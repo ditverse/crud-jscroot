@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>crootjs CRUD Demo — Data Mahasiswa</title>
+    <meta name="description"
+        content="Demo aplikasi CRUD menggunakan crootjs (jscroot) — JavaScript vanilla tanpa framework. Fitur: tampilkan, tambah, dan hapus data mahasiswa." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                </span>
+                <span class="logo-text">Jscroot</span>
+                <span class="logo-badge">Praktikum Web Service</span>
+            </div>
+            <nav class="header-nav">
+                <!-- Theme Toggle -->
+                <button id="btnThemeToggle" class="btn-theme-toggle" title="Toggle light/dark mode"
+                    aria-label="Toggle theme">
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+                <a href="https://github.com/jscroot/lib" target="_blank" class="btn-outline" id="btnGithub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-container">
+
+        <!-- HERO BANNER -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    CRUD Sederhana Menggunakan Jscroot
+                </h1>
+                <p class="hero-subtitle">
+                    Menggunakan <code>getJSON()</code>, <code>postJSON()</code>, dan <code>deleteJSON()</code>
+                    dari library <strong>crootjs</strong> — ringan, tanpa dependensi, langsung pakai.
+                </p>
+                <div class="hero-badges">
+                    <span class="badge badge-green">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Vanilla JS
+                    </span>
+                    <span class="badge badge-blue">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        ES Modules
+                    </span>
+                    <span class="badge badge-purple">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        No Framework
+                    </span>
+                </div>
+            </div>
+            <div class="hero-code-preview">
+                <div class="code-window">
+                    <div class="code-window-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="code-filename">app.js</span>
+                    </div>
+                    <pre class="code-snippet"><code><span class="c-import">import</span> { getJSON, postJSON, deleteJSON }
+  <span class="c-import">from</span> <span class="c-str">'./lib/api.js'</span>;
+
+<span class="c-fn">getJSON</span>(<span class="c-str">API_URL</span>, response => {
+  <span class="c-kw">if</span> (response.status === <span class="c-num">200</span>)
+    renderTabel(response.data);
+});</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTENT GRID -->
+        <div class="content-grid">
+
+            <!-- FORM CARD -->
+            <section class="card form-card" id="sectionForm">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Tambah Mahasiswa</h2>
+                        <p class="card-subtitle">Kirim data via <code>postJSON()</code></p>
+                    </div>
+                </div>
+
+                <form id="formTambah" class="form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="inputNama">Nama Lengkap</label>
+                        <input type="text" id="inputNama" class="form-input" placeholder="Contoh: Budi Santoso" required
+                            autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="inputNIM">NIM</label>
+                        <input type="text" id="inputNIM" class="form-input" placeholder="Contoh: 1234567890" required
+                            autocomplete="off" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="inputJurusan">Jurusan</label>
+                        <select id="inputJurusan" class="form-input form-select">
+                            <option value="">-- Pilih Jurusan --</option>
+                            <option value="Teknik Informatika">Teknik Informatika</option>
+                            <option value="Sistem Informasi">Sistem Informasi</option>
+                            <option value="Teknik Elektro">Teknik Elektro</option>
+                            <option value="Teknik Sipil">Teknik Sipil</option>
+                            <option value="Manajemen">Manajemen</option>
+                            <option value="Akuntansi">Akuntansi</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="btnTambah" class="btn-primary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Tambah Mahasiswa
+                    </button>
+                </form>
+
+                <!-- API Reference box -->
+                <div class="api-ref">
+                    <p class="api-ref-title">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                        Fungsi yang dipakai:
+                    </p>
+                    <code class="api-ref-code">postJSON(url, data, callback)</code>
+                </div>
+            </section>
+
+            <!-- TABLE CARD -->
+            <section class="card table-card" id="sectionTabel">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Daftar Mahasiswa</h2>
+                        <p class="card-subtitle">Data diambil via <code>getJSON()</code></p>
+                    </div>
+                    <button id="btnRefresh" class="btn-refresh" title="Muat ulang data">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10" />
+                            <polyline points="1 20 1 14 7 14" />
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-num" id="statTotal">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="statJurusan">0</span>
+                        <span class="stat-label">Jurusan</span>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Memuat data...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display:none;">
+                    <div class="empty-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </div>
+                    <p class="empty-title">Belum ada data mahasiswa</p>
+                    <p class="empty-sub">Tambahkan mahasiswa melalui form di samping</p>
+                </div>
+
+                <!-- Table -->
+                <div id="tableWrapper" class="table-wrapper" style="display:none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nama</th>
+                                <th>NIM</th>
+                                <th>Jurusan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelMahasiswa">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- API Reference box -->
+                <div class="api-ref">
+                    <p class="api-ref-title">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                        Fungsi yang dipakai:
+                    </p>
+                    <code class="api-ref-code">getJSON(url, callback)</code>
+                    &nbsp;&nbsp;
+                    <code class="api-ref-code">deleteJSON(url, data, callback)</code>
+                </div>
+            </section>
+
+        </div><!-- /content-grid -->
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>Dibuat sebagai demo tutorial <strong>crootjs</strong> · JavaScript Vanilla · ES Modules</p>
+        <p class="footer-link">
+            <a href="https://github.com/jscroot/lib" target="_blank">github.com/jscroot/lib</a>
+        </p>
+    </footer>
+
+    <!-- Main App Script -->
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>
